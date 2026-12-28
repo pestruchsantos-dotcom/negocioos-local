@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 import { Pool } from "pg";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 const globalForPg = globalThis as unknown as {
   pgPool?: Pool;
 };
@@ -60,9 +57,7 @@ export async function GET(request: Request) {
 
     const lines = [
       headers.join(","),
-      ...rows.map((r) =>
-        headers.map((h) => escapeCsv(r[h])).join(",")
-      ),
+      ...rows.map((r) => headers.map((h) => escapeCsv(r[h])).join(",")),
     ];
 
     const csv = "\uFEFF" + lines.join("\n");
